@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Znews - Thông tin uy tín, hình ảnh ấn tượng - ZNEWS.VN</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header id="zing-header" class="site-header">
+    <div class="header-inner container">
+      <div class="header-left">
+        <a href="#home" class="brand-logo" id="brand-home-link" aria-label="Znews Trang chủ">
+          <span class="z-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32">
+              <defs>
+                <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00a8e8" />
+                  <stop offset="50%" stop-color="#006ba0" />
+                  <stop offset="100%" stop-color="#e62e2d" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="6" fill="url(#zGrad)" />
+              <path d="M9 10h18v4.2L15.2 21.8H27V26H9v-4.2L20.8 14.2H9V10z" fill="#fff" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>TẠP CHÍ TRI THỨC</strong>
+            <small>ZNEWS.VN</small>
+          </span>
+          <span class="wan-badge" title="Giải Vàng Best News Website của WAN-IFRA">
+            <span class="wan-laurel">★</span>
+            <span>WAN-IFRA</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Chuyên mục chính">
+        <ul id="main-nav-list">
+          <li><a href="#xuat-ban" data-category="Xuất bản">Xuất bản</a></li>
+          <li><a href="#sach-hay" data-category="Sách hay">Sách hay</a></li>
+          <li><a href="#kinh-doanh" data-category="Kinh doanh">Kinh doanh</a></li>
+          <li><a href="#van-hoa" data-category="Văn hóa">Văn hóa</a></li>
+          <li><a href="#cong-nghe" data-category="Công nghệ">Công nghệ</a></li>
+          <li><a href="#doi-song" data-category="Đời sống">Đời sống</a></li>
+          <li><a href="#lifestyle" data-category="Lifestyle">Lifestyle</a></li>
+          <li><a href="#cai-chinh" data-category="Cải chính">Cải chính</a></li>
+        </ul>
+        <div class="more-menu-wrap">
+          <button id="more-menu-btn" class="icon-btn more-btn" aria-label="Xem thêm chuyên mục" aria-expanded="false">
+            •••
+          </button>
+          <div id="more-menu-dropdown" class="more-dropdown hidden" role="menu">
+            <div class="more-dropdown-grid">
+              <a href="#the-thao" data-category="Thể thao">Thể thao</a>
+              <a href="#giai-tri" data-category="Giải trí">Giải trí</a>
+              <a href="#suc-khoe" data-category="Sức khỏe">Sức khỏe</a>
+              <a href="#du-lich" data-category="Du lịch">Du lịch</a>
+              <a href="#giao-duc" data-category="Giáo dục">Giáo dục</a>
+              <a href="#the-gioi" data-category="Thế giới">Thế giới</a>
+              <a href="#xa-hoi" data-category="Xã hội">Xã hội</a>
+              <a href="#tac-gia" data-category="Tác giả">Tác giả</a>
+              <a href="#cuon-sach-toi-doc" data-category="Cuốn sách tôi đọc">Cuốn sách tôi đọc</a>
+              <a href="#podcast" data-scroll="section-podcast">Podcast</a>
+              <a href="#magazine" data-scroll="section-magazine">Magazine</a>
+              <a href="#video" data-scroll="section-video">Video</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-right">
+        <button id="search-toggle-btn" class="icon-btn search-btn" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20 20l-4.2-4.2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="search-bar-panel" class="search-panel hidden">
+      <div class="container search-panel-inner">
+        <input type="text" id="search-input" placeholder="Nhập từ khóa tìm kiếm bài viết, chuyên mục..." autocomplete="off" />
+        <button id="search-clear-btn" class="search-clear-btn hidden" type="button">Xóa</button>
+        <button id="search-close-btn" class="search-close-btn" type="button">Đóng</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <main id="app-main" class="page-wrapper">
+    <!-- Search Results / Category Filter Banner (hidden by default) -->
+    <section id="filter-view" class="container filter-view hidden">
+      <div class="filter-header">
+        <h2 id="filter-title" class="section-heading"><span class="slash">/</span> KẾT QUẢ</h2>
+        <button id="back-home-btn" class="btn-outline" type="button">← Quay lại Trang chủ</button>
+      </div>
+      <div id="filter-results-grid" class="filter-results-grid"></div>
+    </section>
+
+    <!-- Article Reader View (hidden by default) -->
+    <section id="article-reader-view" class="container article-reader hidden"></section>
+
+    <!-- Homepage View -->
+    <div id="homepage-view">
+      <!-- Trending Hashtags & Weather Bar -->
+      <div class="container top-utility-bar">
+        <div class="trending-pills" id="trending-pills">
+          <button class="trend-pill" data-tag="Triển lãm Quốc phòng 2026"><span class="hash">#</span> Triển lãm Quốc phòng 2026</button>
+          <button class="trend-pill" data-tag="Thời tiết bất thường"><span class="hash">#</span> Thời tiết bất thường</button>
+          <button class="trend-pill" data-tag="Đại công trường TP.HCM"><span class="hash">#</span> Đại công trường TP.HCM</button>
+        </div>
+        <div class="weather-widget" title="Dự báo thời tiết TP. Hồ Chí Minh">
+          <span class="weather-city">TP. Hồ Chí Minh</span>
+          <strong class="weather-temp">31°C</strong>
+          <span class="weather-range">/ 26-35°C</span>
+          <span class="weather-icon" aria-hidden="true">⛅</span>
+        </div>
+      </div>
+
+      <!-- 1. Hero / Featured Section (3-Column Asymmetric) -->
+      <section id="section-featured" class="container section-featured">
+        <div class="hero-grid">
+          <div class="hero-left" id="hero-left-list"></div>
+          <div class="hero-center" id="hero-center-main"></div>
+          <div class="hero-right" id="hero-right-list"></div>
+        </div>
+      </section>
+
+      <!-- 2. Xuất bản Carousel Strip -->
+      <section id="section-xuat-ban" class="container section-block">
+        <div class="section-header-row">
+          <h2 class="section-heading"><span class="slash">/</span> XUẤT BẢN</h2>
+          <div class="section-sublinks">
+            <a href="#tac-gia" data-category="Tác giả">TÁC GIẢ</a>
+            <a href="#sach-hay" data-category="Sách hay">SÁCH HAY</a>
+            <a href="#cuon-sach-toi-doc" data-category="Cuốn sách tôi đọc">CUỐN SÁCH TÔI ĐỌC</a>
+          </div>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow prev" data-carousel="xuatban" aria-label="Trước">‹</button>
+          <div class="xuatban-strip" id="xuatban-strip"></div>
+          <button class="carousel-arrow next" data-carousel="xuatban" aria-label="Tiếp">›</button>
+        </div>
+      </section>
+
+      <!-- 3. Mid-Page 2-Column Content + Sidebar -->
+      <section class="container section-mid-two-col">
+        <div class="mid-left-col">
+          <!-- Spotlight: Triển lãm Quốc phòng 2026 -->
+          <div class="spotlight-box" id="spotlight-quoc-phong"></div>
+
+          <!-- Văn hóa đọc -->
+          <div class="section-block-inner">
+            <div class="section-header-row">
+              <h2 class="section-heading"><span class="slash">/</span> VĂN HÓA ĐỌC</h2>
+              <div class="section-sublinks">
+                <a href="#book-space" data-category="Văn hóa">Book space</a>
+                <a href="#thu-phong" data-category="Văn hóa">Thư phòng</a>
+                <a href="#ebook" data-category="Sách hay">Ebook</a>
+                <a href="#audiobook" data-category="Sách hay">Audiobook</a>
+              </div>
+            </div>
+            <div id="vanhoadoc-container"></div>
+          </div>
+
+          <!-- Multimedia Bento -->
+          <div class="multimedia-box">
+            <div class="section-header-row">
+              <h2 class="section-heading"><span class="slash">/</span> MULTIMEDIA</h2>
+              <div class="section-sublinks multimedia-links">
+                <a href="#video" data-scroll="section-video">▶ Video</a>
+                <a href="#podcast" data-scroll="section-podcast">🎙 Vodcast</a>
+                <a href="#magazine" data-scroll="section-magazine">▣ Longform</a>
+                <a href="#story" data-category="Lifestyle">Story</a>
+                <a href="#quizz" data-category="Công nghệ">Quizz</a>
+              </div>
+            </div>
+            <div id="multimedia-bento" class="multimedia-bento"></div>
+          </div>
+        </div>
+
+        <aside class="mid-right-sidebar">
+          <!-- Dark Podcast Widget -->
+          <div id="section-podcast" class="podcast-widget">
+            <div class="podcast-header">
+              <span class="podcast-logo">🎙 PODCAST</span>
+              <span class="podcast-sub">ZNEWS AUDIO</span>
+            </div>
+            <div id="podcast-list" class="podcast-list"></div>
+          </div>
+
+          <!-- Hành trình từ trái tim -->
+          <div class="heart-journey-widget">
+            <div class="heart-header">HÀNH TRÌNH TỪ TRÁI TIM!</div>
+            <div id="heart-journey-body"></div>
+            <button class="heart-more-btn" type="button" data-category="Sách hay">XEM THÊM</button>
+          </div>
+
+          <!-- # Di chuyển xanh -->
+          <div class="green-move-widget">
+            <div class="green-header"><span class="hash">#</span> DI CHUYỂN XANH</div>
+            <div id="green-move-list"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 4. TRENDING Section -->
+      <section id="section-trending" class="container section-block">
+        <div class="section-header-row">
+          <h2 class="section-heading trending-heading"><span class="flame-icon">🔥</span> TRENDING</h2>
+        </div>
+        <div id="trending-container"></div>
+      </section>
+
+      <!-- 5. KINH DOANH + Market Ticker -->
+      <section id="section-kinh-doanh" class="container section-block">
+        <div class="section-header-row">
+          <h2 class="section-heading"><span class="slash">/</span> KINH DOANH</h2>
+          <div class="section-sublinks">
+            <a href="#doanh-nhan" data-category="Kinh doanh">Doanh nhân</a>
+            <a href="#bat-dong-san" data-category="Kinh doanh">Bất động sản</a>
+            <a href="#chung-khoan" data-category="Kinh doanh">Tài chính - Chứng khoán</a>
+            <a href="#thi-truong" data-category="Kinh doanh">Thị trường</a>
+            <a href="#kinh-te-so" data-category="Kinh doanh">Kinh tế số</a>
+            <a href="#tien-cua-toi" data-category="Kinh doanh">Tiền Của Tôi</a>
+          </div>
+        </div>
+        <div id="kinhdoanh-container"></div>
+
+        <!-- Financial Ticker -->
+        <div class="finance-ticker-bar">
+          <div class="ticker-group">
+            <span class="ticker-label">GIÁ VÀNG SJC</span>
+            <span class="ticker-item">Mua: <strong>84.50</strong> tr</span>
+            <span class="ticker-item">Bán: <strong>87.00</strong> tr</span>
+          </div>
+          <div class="ticker-divider"></div>
+          <div class="ticker-group">
+            <span class="ticker-label">TỶ GIÁ</span>
+            <span class="ticker-item">USD: <strong>25.450</strong></span>
+            <span class="ticker-item">EUR: <strong>26.980</strong></span>
+          </div>
+          <div class="ticker-divider"></div>
+          <div class="ticker-group">
+            <span class="ticker-label">CHỨNG KHOÁN</span>
+            <span class="ticker-item">VNINDEX: <strong>1.298,4</strong> <em class="up">+1.85%</em></span>
+            <span class="ticker-item">HNX: <strong>234,1</strong> <em class="up">+0.92%</em></span>
+            <span class="ticker-item">Upcom: <strong>93,7</strong> <em class="down">-0.14%</em></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LIFESTYLE Section -->
+      <section id="section-lifestyle" class="container section-block">
+        <div class="section-header-row">
+          <h2 class="section-heading"><span class="slash">/</span> LIFESTYLE</h2>
+          <div class="section-sublinks">
+            <a href="#suc-khoe" data-category="Sức khỏe">Sức khỏe</a>
+            <a href="#giao-duc" data-category="Giáo dục">Giáo dục</a>
+            <a href="#du-lich" data-category="Du lịch">Du lịch</a>
+          </div>
+        </div>
+        <div id="lifestyle-container"></div>
+      </section>
+
+      <!-- 7. Multi-Column Category Directory (3 rows x 5 columns) -->
+      <section id="section-directory" class="container section-block">
+        <div id="directory-grid" class="directory-grid"></div>
+      </section>
+
+      <!-- 8. MAGAZINE Carousel Section -->
+      <section id="section-magazine" class="magazine-band">
+        <div class="container">
+          <div class="section-header-row">
+            <h2 class="section-heading"><span class="slash">/</span> MAGAZINE</h2>
+          </div>
+          <div class="carousel-wrapper">
+            <button class="carousel-arrow prev" data-carousel="magazine" aria-label="Trước">‹</button>
+            <div class="magazine-strip" id="magazine-strip"></div>
+            <button class="carousel-arrow next" data-carousel="magazine" aria-label="Tiếp">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. VIDEO Dark Section -->
+      <section id="section-video" class="video-band">
+        <div class="container">
+          <div class="section-header-row">
+            <h2 class="section-heading video-heading"><span class="slash">/</span> VIDEO</h2>
+          </div>
+          <div class="video-layout">
+            <div class="video-player-col" id="video-player-col"></div>
+            <div class="video-playlist-col" id="video-playlist-col"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p><strong>Tạp chí điện tử Tri Thức</strong></p>
+        <p>Cơ quan chủ quản: Hội Xuất bản Việt Nam</p>
+        <p>Giấy phép báo chí: số 75/GP-BTTTT do Bộ Thông tin và Truyền thông cấp ngày 26/02/2020</p>
+        <p>Tổng biên tập: Lâm Quang Hiếu</p>
+        <p>© Toàn bộ bản quyền thuộc Tri Thức (Giao diện Demo)</p>
+      </div>
+      <div class="footer-right">
+        <p>Tòa soạn: Tầng 10, D29 Phạm Văn Bạch, phường Cầu Giấy, Hà Nội</p>
+        <p>Hotline: 0931.222.666</p>
+        <p>Liên hệ: toasoan@znews.vn</p>
+        <div class="footer-links">
+          <a href="#gioi-thieu">Giới thiệu</a> ·
+          <a href="#quang-cao">Quảng cáo</a> ·
+          <a href="#chinh-sach">Chính sách bảo mật</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="cookie-banner">
+    <div class="container cookie-inner">
+      <p>Chúng tôi sử dụng cookie để cá nhân hóa nội dung, cung cấp các tính năng mạng xã hội và phân tích lưu lượng truy cập.</p>
+      <div class="cookie-actions">
+        <button id="cookie-reject" class="btn-cookie-outline" type="button">Từ chối</button>
+        <button id="cookie-accept" class="btn-cookie-primary" type="button">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
